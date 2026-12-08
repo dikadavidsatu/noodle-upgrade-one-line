@@ -21,8 +21,18 @@ SENTENCE = (
 )
 
 
+def validate(sentence: str) -> None:
+    """Self-check the entry gate: one sentence, 1-180 chars, no newlines."""
+    assert 1 <= len(sentence) <= 180, f"sentence is {len(sentence)} chars"
+    assert "\n" not in sentence, "entry must be a single line"
+    # Exactly one sentence: a single terminal full stop, at the end.
+    assert sentence.count(".") == 1 and sentence.endswith("."), (
+        "entry must be exactly one sentence"
+    )
+
+
 def main() -> None:
-    assert 1 <= len(SENTENCE) <= 180, f"sentence is {len(SENTENCE)} chars"
+    validate(SENTENCE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(SENTENCE)
